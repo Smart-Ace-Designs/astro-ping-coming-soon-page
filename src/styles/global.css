@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-libre-franklin);
+}
+
+@theme {
+  /* Colors */
+  --color-theme-blue-500: hsl(223, 87%, 63%);
+
+  --color-theme-blue-200: hsl(223, 100%, 88%);
+  --color-theme-red-400: hsl(354, 100%, 66%);
+
+  --color-theme-gray-400: hsl(0, 0%, 59%);
+  --color-theme-blue-950: hsl(209, 33%, 12%);
+
+  /* Typography */
+  --text-theme-body-copy: 1.25rem; /* 20px */
+}
