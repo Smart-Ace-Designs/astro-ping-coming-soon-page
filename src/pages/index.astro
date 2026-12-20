@@ -19,14 +19,27 @@ import dashboard from "@/assets/illustration-dashboard.png";
     </p>
 
     <form
-      class="mt-8 flex w-70 flex-col gap-x-4 gap-y-2.75 md:mt-9.5 md:w-full md:flex-row"
+      class="mt-8 mb-16 flex w-70 flex-col gap-x-4 gap-y-2.75 md:mt-9.5 md:mb-20 md:w-full md:flex-row md:items-start"
+      id="form"
       novalidate
     >
-      <input
-        type="email"
-        placeholder="Your email address..."
-        class="rounded-full border border-theme-blue-200 px-8 py-2.5 text-xs font-light text-theme-blue-950 placeholder:text-theme-blue-200 focus:border-theme-blue-500 focus:outline-none md:flex-1 md:text-base md:placeholder:text-base"
-      />
+      <div class="flex flex-col md:relative md:flex-1">
+        <input
+          id="email"
+          type="email"
+          name="email"
+          placeholder="Your email address..."
+          class="w-full rounded-full border border-theme-blue-200 px-8 py-2.5 text-xs font-light text-theme-blue-950 placeholder:text-theme-blue-200 focus:border-theme-blue-500 focus:outline-none md:py-4 md:text-base md:placeholder:text-base"
+        />
+        <p
+          id="errormessage"
+          aria-live="polite"
+          class="mt-1.5 mb-2 hidden text-center text-[0.625rem] font-semibold text-theme-red-400 italic md:absolute md:top-full md:left-8 md:mb-0 md:text-left md:text-xs"
+        >
+          Please provide a valid email address
+        </p>
+      </div>
+
       <button
         type="submit"
         class="cursor-pointer rounded-full bg-theme-blue-500 py-3 text-xs font-semibold text-white shadow-lg shadow-theme-blue-500/30 transition hover:bg-theme-blue-500/85 md:px-16 md:py-4 md:text-base"
@@ -34,6 +47,7 @@ import dashboard from "@/assets/illustration-dashboard.png";
         Notify Me
       </button>
     </form>
+
     <Image
       src={dashboard}
       alt="A depiction of an application management dashboard."
@@ -42,3 +56,43 @@ import dashboard from "@/assets/illustration-dashboard.png";
     />
   </main>
 </MainLayout>
+
+<script>
+  import { actions } from "astro:actions";
+
+  let errorState: boolean = false;
+
+  const form = document.getElementById("form") as HTMLFormElement;
+  const errorLabel = document.getElementById("errormessage") as HTMLLabelElement;
+  const email = document.getElementById("email") as HTMLInputElement;
+
+  email?.addEventListener("input", () => {
+    if (!errorState) return;
+
+    errorState = false;
+    errorLabel?.classList.add("hidden");
+    email.removeAttribute("aria-invalid");
+    email.classList.remove("border-theme-red-400", "focus:border-theme-red-400");
+    email.classList.add("focus:border-blue-200");
+  });
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    if (!email) return;
+
+    const formData = new FormData(form);
+    const { error } = await actions.subscribe(formData);
+
+    if (!error) {
+      email.value = "";
+      return;
+    }
+
+    errorState = true;
+    email.setAttribute("aria-invalid", "true");
+    errorLabel.classList.remove("hidden");
+    email.classList.remove("focus:border-blue-200");
+    email.classList.add("border-theme-red-400", "focus:border-theme-red-400");
+  });
+</script>

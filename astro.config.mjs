@@ -26,7 +26,7 @@ export default defineConfig({
       provider: fontProviders.google(),
       cssVariable: "--font-libre-franklin",
       weights: [300, 600, 700],
-      styles: ["normal"],
+      styles: ["normal", "italic"],
     },
   ],
 });
