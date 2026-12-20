@@ -1,16 +1,37 @@
 ---
 import MainLayout from "@/layouts/MainLayout.astro";
+import { Image } from "astro:assets";
+
+import dashboard from "@/assets/illustration-dashboard.png";
 ---
 
 <MainLayout
   title="Frontend Mentor | Ping Coming Soon Page"
   description="A Ping coming soon page challenge from Frontend Mentor."
 >
-  <main class="mt-8 px-7">
-    <h1>We are launching soon!</h1>
+  <main class="mt-9 flex flex-col items-center px-7">
+    <h1 class="mb-3.5 text-[22px] font-light text-theme-gray-400">
+      We are launching <strong class="font-bold text-theme-blue-950">soon!</strong>
+    </h1>
 
-    <p>Subscribe and get notified</p>
+    <p class="mb-8 text-xs font-light text-theme-blue-950">Subscribe and get notified</p>
 
-    <button>Notify Me</button>
+    <form action="submit" class="mb-16.5 flex flex-col gap-y-2">
+      <input
+        type="email"
+        placeholder="Your email address..."
+        class="rounded-full border border-theme-blue-200 px-9 py-2 placeholder:text-xs placeholder:font-light placeholder:text-theme-blue-200"
+      />
+      <button
+        type="button"
+        class="rounded-full bg-theme-blue-500 py-3 text-xs font-light text-white">Notify Me</button
+      >
+    </form>
+    <Image
+      src={dashboard}
+      alt="A depiction of an application management dashboard."
+      loading={"eager"}
+      class="h-auto w-full"
+    />
   </main>
 </MainLayout>
