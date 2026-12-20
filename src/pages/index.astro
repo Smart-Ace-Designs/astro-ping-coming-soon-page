@@ -70,7 +70,9 @@ import dashboard from "@/assets/illustration-dashboard.png";
     if (!errorState) return;
 
     errorState = false;
-    errorLabel?.classList.add("hidden");
+    errorLabel.classList.add("hidden");
+    form.classList.remove("mb-8", "md:mb-12");
+    form.classList.add("mb-16", "md:mb-20");
     email.removeAttribute("aria-invalid");
     email.classList.remove("border-theme-red-400", "focus:border-theme-red-400");
     email.classList.add("focus:border-blue-200");
@@ -90,8 +92,10 @@ import dashboard from "@/assets/illustration-dashboard.png";
     }
 
     errorState = true;
-    email.setAttribute("aria-invalid", "true");
     errorLabel.classList.remove("hidden");
+    form.classList.remove("mb-16", "md:mb-20");
+    form.classList.add("mb-8", "md:mb-12");
+    email.setAttribute("aria-invalid", "true");
     email.classList.remove("focus:border-blue-200");
     email.classList.add("border-theme-red-400", "focus:border-theme-red-400");
   });
