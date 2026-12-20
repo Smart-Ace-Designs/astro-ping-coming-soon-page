@@ -32,7 +32,7 @@ import dashboard from "@/assets/illustration-dashboard.png";
           class="w-full rounded-full border border-theme-blue-200 px-8 py-2.5 text-xs font-light text-theme-blue-950 placeholder:text-theme-blue-200 focus:border-theme-blue-500 focus:outline-none md:py-4 md:text-base md:placeholder:text-base"
         />
         <p
-          id="errormessage"
+          id="message"
           aria-live="polite"
           class="mt-1.5 mb-2 hidden text-center text-[0.625rem] font-semibold text-theme-red-400 italic md:absolute md:top-full md:left-8 md:mb-0 md:text-left md:text-xs"
         >
@@ -63,14 +63,14 @@ import dashboard from "@/assets/illustration-dashboard.png";
   let errorState: boolean = false;
 
   const form = document.getElementById("form") as HTMLFormElement;
-  const errorLabel = document.getElementById("errormessage") as HTMLLabelElement;
+  const messageLabel = document.getElementById("message") as HTMLLabelElement;
   const email = document.getElementById("email") as HTMLInputElement;
 
   email?.addEventListener("input", () => {
     if (!errorState) return;
 
     errorState = false;
-    errorLabel.classList.add("hidden");
+    messageLabel.classList.add("hidden");
     form.classList.remove("mb-8", "md:mb-12");
     form.classList.add("mb-16", "md:mb-20");
     email.removeAttribute("aria-invalid");
@@ -92,7 +92,7 @@ import dashboard from "@/assets/illustration-dashboard.png";
     }
 
     errorState = true;
-    errorLabel.classList.remove("hidden");
+    messageLabel.classList.remove("hidden");
     form.classList.remove("mb-16", "md:mb-20");
     form.classList.add("mb-8", "md:mb-12");
     email.setAttribute("aria-invalid", "true");
