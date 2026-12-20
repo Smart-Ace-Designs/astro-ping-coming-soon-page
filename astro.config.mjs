@@ -3,11 +3,10 @@ import { defineConfig, fontProviders } from "astro/config";
 
 import tailwindcss from "@tailwindcss/vite";
 
+import netlify from "@astrojs/netlify";
+
 // https://astro.build/config
 export default defineConfig({
-  site: "https://smart-ace-designs.github.io",
-  base: "/ping-coming-soon-page",
-  trailingSlash: "always",
   vite: {
     plugins: [tailwindcss()],
     optimizeDeps: {
@@ -19,6 +18,8 @@ export default defineConfig({
       ],
     },
   },
+  output: "server",
+  adapter: netlify(),
   fonts: [
     {
       name: "Libre Franklin",
