@@ -30,11 +30,9 @@ const { title = "Astro", description = "An Astro website." } = Astro.props;
     <Font cssVariable="--font-libre-franklin" preload />
     <ClientRouter />
   </head>
-  <body class="flex min-h-dvh flex-col">
+  <body>
     <Header />
-    <div class="flex-1">
-      <slot />
-    </div>
+    <slot />
     <Footer />
   </body>
 </html>
